@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Cart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🛒 My Cart
+        </div>
+
+    </nav>
+
+    <div class="book-container" id="cart-items">
+
+    </div>
+
+    <script>
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    const cartItems = document.getElementById("cart-items");
+
+
+    function displayCart(){
+
+        cartItems.innerHTML = "";
+
+        if(cart.length === 0){
+
+            cartItems.innerHTML = `
+            
+            <h2 style="padding:40px;">
+                Your Cart is Empty
+            </h2>
+            
+            `;
+
+            return;
+        }
+
+        cart.forEach((book,index) => {
+
+            cartItems.innerHTML += `
+
+            <div class="book-card">
+
+                <img src="${book.image}">
+
+                <div class="book-info">
+
+                    <h3>${book.title}</h3>
+
+                    <p>${book.author}</p>
+
+                    <p class="price">${book.price}</p>
+
+                    <button class="remove-btn"
+                    onclick="removeBook(${index})">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+    }
+
+
+    function removeBook(index){
+
+        cart.splice(index,1);
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        displayCart();
+
+    }
+
+    displayCart();
+
+</script>
+</body>
+
+</html>
